@@ -1,38 +1,36 @@
 { self, ... }: {
   flake.nixosModules.hermes = { config, pkgs, ... }: {
-    imports = with self.nixosModules; [
-      docker
-    ];
+    virtualisation.oci-containers.containers.hermes = {
+      image = "docker.io/nousresearch/hermes-agent:latest";
+      pull = "newer";
 
-    virtualisation.oci-containers = {
-      backend = "docker";
+      podman.user = config.my.username;
+      user = "0:0";
 
-      # To update:
-      #   docker pull nousresearch/hermes-agent:latest
-      #   sudo systemctl restart docker-hermes
-      containers.hermes = {
-        image = "nousresearch/hermes-agent:latest";
-        autoStart = true;
+      volumes = [
+        "/home/${config.my.username}/.hermes:/opt/data"
+      ];
 
-        volumes = [ "/home/${config.my.username}/.hermes:/opt/data" ];
+      extraOptions = [
+        "--network=host"
+        "--userns=keep-id:uid=10000,gid=10000"
+      ];
 
-        extraOptions = [ "--network=host" ];
-
-        cmd = [
-          "sleep"
-          "infinity"
-        ];
-        # Replace with this later:
-        # cmd = [
-        #   "gateway"
-        #   "run"
-        # ];
-      };
+      cmd = [
+        "sleep"
+        "infinity"
+      ];
+      # Enable later:
+      # cmd = [ "gateway" "run" ];
     };
+
+    systemd.services.podman-hermes.restartTriggers = [
+      (builtins.hashFile "sha256" "${self.outPath}/flake.lock")
+    ];
 
     environment.systemPackages = [
       (pkgs.writeShellScriptBin "hermes" ''
-        exec ${pkgs.docker}/bin/docker exec -it hermes hermes "$@"
+        exec ${pkgs.podman}/bin/podman exec -it hermes hermes "$@"
       '')
     ];
   };
