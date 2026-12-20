@@ -10,6 +10,7 @@
 
         docker
         foldingathome
+        local-ai
         luks-fido2
         mangohud
         nvidiaDrivers
