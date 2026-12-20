@@ -1,5 +1,7 @@
 { self, ... }: {
   flake.nixosModules.hermes = { config, pkgs, ... }: {
+    users.users.${config.my.username}.linger = true;
+
     virtualisation.oci-containers.containers.hermes = {
       image = "docker.io/nousresearch/hermes-agent:latest";
       pull = "newer";
