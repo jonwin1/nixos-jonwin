@@ -7,6 +7,7 @@
       lazygit
       myHomeManager
       plymouth
+      ssh
       zsh
     ];
 
