@@ -11,7 +11,7 @@
         niriProfile
         niriLaptop
 
-        # android
+        ai-client
         battery
         backlight
         luks-fido2
