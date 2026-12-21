@@ -4,6 +4,7 @@
       modules = with self.nixosModules; [
         laptopConfiguration
         laptopHardware
+        laptop-access
 
         nvidiaDrivers
         nvidiaPrime

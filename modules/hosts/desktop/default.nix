@@ -4,6 +4,7 @@
       modules = with self.nixosModules; [
         desktopConfiguration
         desktopHardware
+        desktop-access
 
         niriProfile
         niriDesktop

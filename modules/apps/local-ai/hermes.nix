@@ -1,5 +1,9 @@
 { self, ... }: {
-  flake.nixosModules.hermes = { config, pkgs, ... }: {
+  flake.nixosModules.hermes = { config, pkgs, lib, ... }:
+  let
+    home = config.users.users.${config.my.username}.home;
+  in
+  {
     users.users.${config.my.username}.linger = true;
 
     virtualisation.oci-containers.containers.hermes = {
@@ -10,7 +14,8 @@
       user = "0:0";
 
       volumes = [
-        "/home/${config.my.username}/.hermes:/opt/data"
+        "${home}/.hermes:/opt/data"
+        "${home}/Projects:/opt/data/projects:rw"
       ];
 
       extraOptions = [
@@ -18,19 +23,36 @@
         "--userns=keep-id:uid=10000,gid=10000"
       ];
 
-      cmd = [
-        "gateway"
-        "run"
-      ];
+      cmd = [ "gateway" "run" ];
     };
 
-    systemd.services.podman-hermes.restartTriggers = [
-      (builtins.hashFile "sha256" "${self.outPath}/flake.lock")
-    ];
+    systemd.services.podman-hermes = {
+      restartTriggers = [
+        (builtins.hashFile "sha256" "${self.outPath}/flake.lock")
+      ];
+
+      # Create the bind source as the Podman user. Refuse a link to another tree.
+      preStart = ''
+        projects=${lib.escapeShellArg "${home}/Projects"}
+        if [[ -L "$projects" ]]; then
+          echo "Hermes requires a directory at $projects, not a symbolic link." >&2
+          exit 1
+        fi
+        mkdir -p -- "$projects"
+      '';
+    };
 
     environment.systemPackages = [
       (pkgs.writeShellScriptBin "hermes" ''
-        exec ${pkgs.podman}/bin/podman exec -it hermes hermes "$@"
+        set -eu
+        projects=${lib.escapeShellArg "${home}/Projects"}
+        here=$(pwd -P)
+        args=(-i)
+        if [[ -t 0 && -t 1 ]]; then args+=(-t); fi
+        if [[ "$here" == "$projects" || "$here" == "$projects/"* ]]; then
+          args+=(--workdir "/opt/data/projects''${here#"$projects"}")
+        fi
+        exec ${pkgs.podman}/bin/podman exec "''${args[@]}" hermes hermes "$@"
       '')
     ];
   };
