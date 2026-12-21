@@ -19,11 +19,9 @@
       ];
 
       cmd = [
-        "sleep"
-        "infinity"
+        "gateway"
+        "run"
       ];
-      # Enable later:
-      # cmd = [ "gateway" "run" ];
     };
 
     systemd.services.podman-hermes.restartTriggers = [
