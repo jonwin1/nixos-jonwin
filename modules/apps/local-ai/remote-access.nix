@@ -34,6 +34,15 @@
           RestartSec = 5;
         };
       };
+
+      security.pam = {
+        rssh = {
+          enable = true;
+          settings.cue = true;
+        };
+
+        services.sudo.rssh = true;
+      };
     };
 
     laptop-access = { config, pkgs, ... }: {
