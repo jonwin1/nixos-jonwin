@@ -4,6 +4,7 @@
       modules = with self.nixosModules; [
         laptopConfiguration
         laptopHardware
+        laptop-access
 
         nvidiaDrivers
         nvidiaPrime
@@ -11,7 +12,7 @@
         niriProfile
         niriLaptop
 
-        # android
+        ai-client
         battery
         backlight
         luks-fido2

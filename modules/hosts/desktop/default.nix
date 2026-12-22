@@ -4,10 +4,13 @@
       modules = with self.nixosModules; [
         desktopConfiguration
         desktopHardware
+        desktop-access
 
         niriProfile
         niriDesktop
 
+        ai-host
+        ai-client
         docker
         foldingathome
         luks-fido2
