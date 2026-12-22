@@ -304,11 +304,11 @@
         "nvf": "nvf_2"
       },
       "locked": {
-        "lastModified": 1797625166,
-        "narHash": "sha256-ZVeKlDoBUKTN1NzAQlifJ+VRfirTuJSDxvOkIEsv17c=",
+        "lastModified": 1797956334,
+        "narHash": "sha256-E3XQH/k7e+Bq71AyxDDQ9N4gMTni7vUfIiBSYv28lTw=",
         "owner": "jonwin1",
         "repo": "nvf-config",
-        "rev": "01cb527db5ecce0a0d937516968ea296938d60bb",
+        "rev": "e73e93d577eac11a6dc3b491f89bd4bc3955c81c",
         "type": "github"
       },
       "original": {
