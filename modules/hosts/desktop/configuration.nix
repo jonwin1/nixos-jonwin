@@ -40,7 +40,6 @@
           freecad-wayland
           openscad
           oversteer
-          proton-vpn
 
           citrix-workspace
         ];

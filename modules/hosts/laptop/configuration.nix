@@ -20,7 +20,6 @@
       home.packages = with pkgs; [
         freecad-wayland
         heroic
-        proton-vpn
       ];
     };
   };
