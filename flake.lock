@@ -72,6 +72,22 @@
         "type": "github"
       }
     },
+    "firecrawl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798653763,
+        "narHash": "sha256-tgcEvWKYiNcAWiDJANyPHuB5EYbo+tc50B+jEgpq8mU=",
+        "owner": "firecrawl",
+        "repo": "firecrawl",
+        "rev": "fb17b5f2203761c76769d57e5216b890d60b775a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "firecrawl",
+        "repo": "firecrawl",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -346,6 +362,7 @@
     },
     "root": {
       "inputs": {
+        "firecrawl": "firecrawl",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

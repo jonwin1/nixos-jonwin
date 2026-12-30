@@ -12,6 +12,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    firecrawl = {
+      url = "github:firecrawl/firecrawl";
+      flake = false;
+    };
     jwmenu = {
       url = "github:jonwin1/jwmenu";
       inputs.nixpkgs.follows = "nixpkgs";
