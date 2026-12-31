@@ -20,6 +20,8 @@
 
       extraOptions = [
         "--network=host"
+        # Hermes's live diagnostics otherwise send the local key to the public API.
+        "--add-host=api.firecrawl.dev:127.0.0.1"
         "--userns=keep-id:uid=10000,gid=10000"
       ];
 
